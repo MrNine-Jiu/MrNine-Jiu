@@ -1,25 +1,35 @@
 # 维护暖咖的 GitHub 主页
 
-GitHub 会把公开同名仓库 `MrNine-Jiu/MrNine-Jiu` 默认分支根目录的 `README.md` 展示在个人资料页。正文、项目顺序和作品链接在该文件维护。修改前从最新的 `main` 建分支，先看宽屏和手机预览，再将已验收的版本合入 `main`。[GitHub 的主页 README 说明](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
+个人资料页读取公开同名仓库 `MrNine-Jiu/MrNine-Jiu` 默认分支的 `README.md`。生活理念、想做的事和桌边谜题均在该文件维护。正文用第一人称，保留暖咖亲自选定的格言原文。修改从最新 `main` 建分支，验收桌面和手机后发布。[GitHub 主页 README 说明](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
 
-## 图像与作品
+## 横幅
 
-- `assets/warmcafe.webp` 是为暖咖生成的原创咖啡工作台横幅。公开身份沿用账号上的 WarmCafé / 暖咖与 MrNine-Jiu。
-- `assets/harunocho.webp` 是从春野町公开实机主片选取的十秒无声循环。六段镜头起于原片约 8.6、16.2、32.0、49.4、85.3、111.0 秒。`assets/harunocho-still.jpg` 是同构图的首帧，供系统偏好减少动效时显示。两者由本仓库托管，点图进入作品仓库。[春野町原片目录](https://github.com/MrNine-Jiu/harunocho/tree/main/docs/media)
-- 新增作品时使用已公开的仓库名、可访问的链接和真实作品画面。配图按正文宽度等比缩放；保留替代文字，并用手机宽度检查标题、链接和静态替代图。
-
-## 更新贡献街景
-
-`scripts/windows.py` 只使用 Python 3 标准库，从 GitHub 的公开个人贡献日历读取日期与活动等级。每列从周日开始，显示最近十二个自然周，当前周尚未到来的日子用较暗的窗格表示。「有活动」按非零贡献等级计天数。确认 GitHub 返回连续的历史日期后，脚本才重绘两张图。
+`scripts/draw_header.py` 用 Python 3 标准库绘制月牙、山脊等高线和通向峰顶的金色小径。开场的字标先描边再显色，格言分两行逐字显示。修改后从仓库根目录运行以下命令，并同时提交 `assets/profile-header*.svg`。
 
 ```sh
-python scripts/windows.py
+python scripts/draw_header.py
 ```
 
-- `assets/windows.svg` 是桌面版，`assets/windows-mobile.svg` 是窄屏版。两者使用同一组数据；系统要求减少动效时，猫尾动画停下。
-- Actions 工作流 `Refresh the contribution street` 每天按 UTC 20:23 调度，也可在 Actions 页手动运行。只有图像内容变化时才提交。网络错误、缺失日期或 GitHub 页面格式变化会使任务失败，已发布的图片仍可显示。
-- 工作流使用仓库自带的 `GITHUB_TOKEN`，写权限限于仓库内容。首次发布或调整脚本后，检查 Actions 里的运行结果。若 GitHub 因仓库长期无活动而暂停定时任务，可在 Actions 中重新启用。[GitHub 定时工作流说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+README 使用 `picture` 挑选桌面与手机构图。减少动效时优先选择对应宽度的静态 SVG，直接显示完整格言。动图和静图均随仓库托管。
 
-## 设计参考
+## 四格漫画与谜题
 
-作品介绍借鉴 XiaoCow666 围绕代表项目组织个人经历的做法；统一的横幅与贡献动效参考 ZephyrZ、Daniel Savior 的整页配色，以及 Abdulhamid 和 lowlighter 的贡献可视化。Tim Burgan 的社区棋局是另一种需要读者参与的主页形态。本版的插图、文案与街窗图形均按暖咖的作品另行设计。[XiaoCow666](https://github.com/XiaoCow666) · [ZephyrZ](https://github.com/zyh3699) · [Daniel Savior](https://github.com/lord-saviord1) · [Abdulhamid](https://github.com/abozanona) · [lowlighter](https://github.com/lowlighter) · [Tim Burgan](https://github.com/timburgan)
+《借一轮月亮》是为此主页编排的虚构无声短篇，角色并非作者肖像。两张黑白插画使用内置图像生成工具创作。生成后以 WebP 格式保存在 `assets/moon-coffee-1.webp` 和 `assets/moon-coffee-2.webp`。第二页参考第一页以保持角色连贯。更新图片时同步修改 README 的替代文字。
+
+漫画翻页、谜题提示与解法各用 GitHub 原生的 `details` 与 `summary` 实现。验收时检查鼠标、触屏及键盘均能展开和收起，初次打开时保留悬念。
+
+开场的动效节奏参考 XiaoCow666 的主页。将漫画放在个人陈述之后的编排借鉴 lowlighter 主页的视觉小品。[XiaoCow666](https://github.com/XiaoCow666) · [lowlighter](https://github.com/lowlighter)
+
+<details>
+<summary>漫画生成提示词 · 第一页</summary>
+
+An original Japanese BLACK-AND-WHITE ANIME CHARACTER MANGA opening page for a silent four-panel story "借一轮月亮" / Borrowing the Moon. Wide double-panel strip around 2.15:1, exactly TWO adjoining framed panels left to right. The protagonist is the unmistakable star of both shots: a charismatic, androgynous young adult anime illustrator with tousled jet-black bob, a small white four-point star hair clip on their left fringe, big expressive manga eyes, loose light jacket over a dark ribbed sweater, canvas satchel with sketch pencils. Stylized Japanese 2D character design, strong expressive eyebrows, lively outlines, deft variable nibs, brush blacks, lush yet clean screentones and authentic printed seinen/slice-of-life manga textures. Left panel: waist-up three-quarter portrait at a café table beside a night window where there is a crescent moon; illustrator looks out at the distant mountain silhouettes, cheek resting on hand, white coffee cup sitting partly on their open sketchbook, warm thoughtful smile. Face large and clearly visible, no tiny background-only figure. Right panel: dynamic close-up on the protagonist's bright surprised eyes and face in upper half, in foreground they lift their white mug, revealing a large imperfect C-shaped coffee-ring stain on the blank sketchbook, and with their other hand pick up a black drawing pen. Their expression changes, a tiny idea is forming. Draw their face, hair clip, hands, notebook and ring clearly at phone sizes. Use an exciting change of angle between frames. Keep the SAME character and proportions, hair and clothing identical. Masterful black/white composition with white gutter, no text whatsoever, no speech bubbles or SFX, no logos or numerals. No resemblance to an existing manga character or actual person; all characters original. Do not reveal what their drawing becomes. Opaque paper background.
+
+</details>
+
+<details>
+<summary>漫画生成提示词 · 第二页</summary>
+
+Create the FINAL two panels of the original manga whose opening two panels are in the supplied image. Preserve the exact attractive 2D anime character design: same black bob, star clip, eyes and face, light overshirt over ribbed dark sweater, sketch bag, pen, white mug, spiral sketchbook; match the traditional black ink/screentone art. Two adjoining bordered panels, left to right, landscape approx 2.15:1, same portrait scale and gutter as the opening. Both frames must show the expressive anime protagonist clearly, and not just their hands. LEFT panel: profile of the focused artist leaning in, brow creased, their pen adding a fine crescent outline inside the C-shaped coffee stain, several stars and a mountain ridge on the sketchbook. Quarter view with the drawn crescent quite visible in the foreground; the white mug has been set aside. RIGHT large payoff panel: imaginative double exposure / match cut. The mountains in the drawing have opened into a vast mountain landscape at night, the same character, now a traveler with that same star hair clip, turns in a three-quarter view smiling wide with wind stirring the hair, the satchel and sketchbook held to their chest; a delicate stippled coffee-stain crescent moon hangs clearly in the expansive ink-black sky. At the bottom edge, a curl of sketchbook paper and hint of spiral binding quietly reveal that this journey came out of the drawing. Ecstatic but intimate, asymmetrical composition with real spatial depth. Keep the face readable and beautiful on mobile; no extraneous people. New panels only. No title, no lettering or caption, no numbers, no emoji, no speech balloons, no watermark. Original high-quality monochrome anime, no buildings and no town.
+
+</details>

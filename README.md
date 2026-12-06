@@ -1,33 +1,47 @@
-<p><img src="assets/warmcafe.webp" width="100%" alt="WarmCafé。夜里的咖啡工作台亮着灯，窗边摆着微缩小镇，一只猫蜷在台灯旁。"></p>
-
-# 你好，我是暖咖。
-
-我喜欢做能让人停下来逛一会儿的网页。最近，我把一条想象中的日本街道做成了可以走进去的微缩模型：屋外会下雨，屋里亮着灯，楼梯真的通向二楼。
-
-## 春野町 · 四时街景
-
-<p>
-  <a href="https://github.com/MrNine-Jiu/harunocho#readme">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/harunocho-still.jpg">
-      <img src="assets/harunocho.webp" width="100%" alt="春野町实机画面：从樱花公园、住宅客厅和夏夜街沿，走到秋天的鸟居与雪中的社殿。">
-    </picture>
-  </a>
-</p>
-
-把小镇转过半圈，可以看见便利店的橱窗和神社背面的屋瓦。点进住宅，换到人的视线高度，能从一楼的茶间走到二楼的琴房。试试同一个街角的两种天气：夏夜看雨水从路沿流下，冬晨看屋顶慢慢积雪。
-
-我用 **Three.js** 搭建筑、布光和控制镜头，用 **TypeScript 与 React** 接上门窗、天气和楼层交互，再用 **Playwright** 检查访客能否走上楼、回到街上。
-
-[逛春野町](https://github.com/MrNine-Jiu/harunocho#atlas)　·　[看四季短片](https://github.com/MrNine-Jiu/harunocho#film)　·　[读实现与源码](https://github.com/MrNine-Jiu/harunocho#architecture)
-
-## 最近十二周的灯火
-
-我把自己的 GitHub 贡献日历画成了一排街窗。从左到右，每栋房子是一周；从上到下，每扇窗是周日到周六的一天。活动越多，窗灯越亮。
-
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/windows-mobile.svg">
-    <img src="assets/windows.svg" width="100%" alt="暖咖最近十二周的 GitHub 贡献街景，窗灯颜色对应公开贡献日历的活动等级。">
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/profile-header-mobile-still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-header-still.svg">
+    <source media="(max-width: 600px)" srcset="assets/profile-header-mobile.svg">
+    <img src="assets/profile-header.svg" width="100%" alt="暖咖 WarmCafé。专注探寻世间趣味，生存只是底色，并非目的。">
   </picture>
 </p>
+
+## 关于暖咖
+
+我向往的自由很具体。赶路时，能为一片喜欢的风景临时改道。回到桌前，也能把一个下午交给偶然撞见的问题。我想多去些地方，看看同一轮月亮挂在别人的窗外，会是什么模样。
+
+好奇心常给我出难题。我想成为那种既会冒点子，也肯挽起袖子解决问题的人。哪怕一个念头最后只做成一件很小的东西，我也想亲眼看看它是什么样。
+
+### 最近在想
+
+最近想练习 3D 建模，也想试着做游戏。我尤其惦记着把网页搬进一个可以探索的三维世界。比如，读完一篇文章，抬起头，旁边的书架上就放着作者的其他作品。要怎样布置这间屋子，才能让第一次来的人自然地走过去，抽出自己感兴趣的那一本？我想做个原型，亲手试试。
+
+## 黑白短篇 · 借一轮月亮
+
+<p><img src="assets/moon-coffee-1.webp" width="100%" alt="前两格。戴星形发夹的短发画手坐在窗边望月，提起咖啡杯，发现速写本上留下了一圈缺口。"></p>
+
+<details>
+<summary>翻到下一页</summary>
+
+<p><img src="assets/moon-coffee-2.webp" width="100%" alt="后两格。画手沿杯印补出月牙，画下群山。下一格里，画手已站在自己画的山风中，抱着本子望向那轮月亮。"></p>
+
+</details>
+
+## 桌边谜题 · 两只沙漏
+
+桌上有两只沙漏，一只漏完要 4 分钟，另一只要 7 分钟。两只同时翻转，从这一刻起，怎么量出恰好 9 分钟？
+
+<details>
+<summary>给我一点提示</summary>
+
+沙漏还没漏完也可以翻转。留意第 7 分钟和第 8 分钟之间，哪一只刚好漏下了 1 分钟的沙。
+
+</details>
+
+<details>
+<summary>看看解法</summary>
+
+第 4 分钟翻转小沙漏，第 7 分钟翻转大沙漏。到第 8 分钟，小沙漏再次漏空，此时再翻转大沙漏。刚才落下的那 1 分钟的沙回到了上方，它下一次漏空时，正好是第 9 分钟。
+
+</details>
