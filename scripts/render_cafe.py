@@ -26,7 +26,8 @@ def pulse(t, times):
     return float(np.interp(t, [k[0] for k in times], [k[1] for k in times], left=0, right=0))
 
 
-def title_layers(original):
+def letter_mask(original):
+    """Isolate the cream wordmark from the first painted banner at native resolution."""
     x0, y0, x1, y1 = WALL_BOX
     sw, sh = ORIGINAL_SIZE
     full = np.zeros((sh, sw), np.uint8)
@@ -39,6 +40,13 @@ def title_layers(original):
     for index, (_, _, _, _, area) in enumerate(stats[1:], 1):
         if area > 95:
             full[y0:y1, x0:x1][labels == index] = 255
+    return full
+
+
+def title_layers(original):
+    x0, y0, x1, y1 = WALL_BOX
+    patch = original[y0:y1, x0:x1]
+    full = letter_mask(original)
     inside = cv2.distanceTransform(full, cv2.DIST_L2, 5)
     outline = (1 - ease((inside - 2.8) / 2.2)) * (full / 255)
     # Blend the whole wall patch so the printed letters' soft shadows also disappear.

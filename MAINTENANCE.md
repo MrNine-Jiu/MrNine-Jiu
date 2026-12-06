@@ -4,7 +4,9 @@
 
 ## 橱窗横幅
 
-静态封面 `assets/cafe-still.webp` 来自项目首版插画。十秒循环使用同一构图，字标从原画轮廓显色，壁灯和台灯各按自己的节奏短暂变暗，花枝绕茎部轻摆，白猫的双耳有错开的动作。重新渲染时，`scripts/art/sign-wall.webp` 提供字标下方的墙面纹理。桌面和手机均使用完整的 3∶1 原图；开启减少动态效果时显示静帧。
+首页横幅 `assets/cafe-camera.webp` 使用作者提供的橱窗推近镜头。原片为 960 × 320、每秒 30 帧。播放到最近处后倒放返回，两端各经过一次，一轮约 6.07 秒。字标取自首版插画 `assets/cafe-still.webp`，通过跟踪墙面特征点随镜头移动。推近时从左到右先描边再填色，拉远时整行逐渐淡出。开启减少动态效果时显示带完整字标的近景 `assets/cafe-camera-still.webp`。
+
+取得原始正播 MP4 后，从仓库根目录运行 `python scripts/render_cafe_camera.py "path/to/cafe.mp4"`，可同时导出动图与静帧。
 
 ## 双语题记与格言
 
@@ -16,7 +18,6 @@
 
 ```sh
 python -m pip install Pillow numpy opencv-python
-python scripts/render_cafe.py
 python scripts/render_typewriter.py
 ```
 

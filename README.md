@@ -1,7 +1,7 @@
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/cafe-still.webp">
-    <img src="assets/cafe-window.webp" width="100%" alt="WarmCafé 暖咖。夜色里的咖啡馆灯光微动，盆花轻摇，窗边的白猫偶尔动一动耳朵。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/cafe-camera-still.webp">
+    <img src="assets/cafe-camera.webp" width="100%" alt="WarmCafé 暖咖。镜头推向亮着灯的咖啡馆橱窗，墙上字标逐笔显现，随后镜头拉远，字标淡去。">
   </picture>
 </p>
 
@@ -27,8 +27,8 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
 
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (width &gt;= 1250px)" srcset="assets/paper-plane-live2d-framed.webp" width="55%">
-    <source media="(width &gt;= 1250px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="55%">
+    <source media="(prefers-reduced-motion: no-preference) and (width &gt;= 1250px)" srcset="assets/paper-plane-live2d-framed.webp" width="62%">
+    <source media="(width &gt;= 1250px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="62%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   Lately I’ve been daydreaming about a web page deep enough to step inside. What if turning the page meant opening a door?
@@ -36,8 +36,8 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
 
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (1090px &lt;= width &lt; 1250px), (prefers-reduced-motion: no-preference) and (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane-live2d-framed.webp" width="53%">
-    <source media="(1090px &lt;= width &lt; 1250px), (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="53%">
+    <source media="(prefers-reduced-motion: no-preference) and (1090px &lt;= width &lt; 1250px), (prefers-reduced-motion: no-preference) and (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane-live2d-framed.webp" width="60%">
+    <source media="(1090px &lt;= width &lt; 1250px), (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="60%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   I want to learn 3D modeling and try my hand at making little games. I keep picturing a reading room you could wander into.
@@ -45,26 +45,26 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
 
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (910px &lt;= width &lt; 1090px), (prefers-reduced-motion: no-preference) and (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane-live2d-framed.webp" width="52%">
-    <source media="(910px &lt;= width &lt; 1090px), (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="52%">
+    <source media="(prefers-reduced-motion: no-preference) and (910px &lt;= width &lt; 1090px), (prefers-reduced-motion: no-preference) and (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane-live2d-framed.webp" width="59%">
+    <source media="(910px &lt;= width &lt; 1090px), (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="59%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   You reach the last line of a story and look up.
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (815px &lt;= width &lt; 910px), (prefers-reduced-motion: no-preference) and (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-live2d-framed.webp" width="54%">
-    <source media="(815px &lt;= width &lt; 910px), (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="54%">
+    <source media="(prefers-reduced-motion: no-preference) and (815px &lt;= width &lt; 910px), (prefers-reduced-motion: no-preference) and (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-live2d-framed.webp" width="62%">
+    <source media="(815px &lt;= width &lt; 910px), (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="62%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   There’s a shelf within arm’s reach.
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (768px &lt;= width &lt; 815px), (prefers-reduced-motion: no-preference) and (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-live2d-framed.webp" width="54%">
-    <source media="(768px &lt;= width &lt; 815px), (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="54%">
+    <source media="(prefers-reduced-motion: no-preference) and (768px &lt;= width &lt; 815px), (prefers-reduced-motion: no-preference) and (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-live2d-framed.webp" width="62%">
+    <source media="(768px &lt;= width &lt; 815px), (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="62%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   <em>And the next book is yours to choose.</em>
   <picture>
     <source media="(width &gt;= 360px)" srcset="assets/spacer.svg" width="0">
-    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/paper-plane-live2d-framed.webp" width="86%">
-    <img align="right" src="assets/paper-plane-live2d-framed-still.webp" width="86%" alt="黑白漫画：戴月牙发夹的短发少女托着脸，看一架纸飞机从眼前飞过。">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/paper-plane-live2d-framed.webp" width="96%">
+    <img align="right" src="assets/paper-plane-live2d-framed-still.webp" width="96%" alt="黑白漫画：戴月牙发夹的短发少女托着脸，看一架纸飞机从眼前飞过。">
   </picture>
 </p>
