@@ -97,8 +97,36 @@ def header(mobile, still):
 """
 
 
+def window_seat(still):
+    motion = "" if still else """
+    .reveal { animation: write-in 1.7s steps(14, end) both; }
+    .translation { animation: appear 900ms 650ms ease-out both; }
+    @keyframes write-in { from { width: 0 } to { width: 356px } }
+    @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .reveal, .translation { animation: none } }
+    """
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="398" height="74" viewBox="0 0 398 74" role="img" aria-labelledby="title">
+  <title id="title">我把靠窗的位置，留给好奇心。 / I save the window seat for curiosity.</title>
+  <style>
+    text {{ fill: #38675f }}
+    .translation {{ fill: #566866 }}
+    @media (prefers-color-scheme: dark) {{ text {{ fill: #b3d9ce }} .translation {{ fill: #aac0b9 }} }}
+{motion.strip()}
+  </style>
+  <defs><clipPath id="ink"><rect class="reveal" x="21" width="356" height="44"/></clipPath></defs>
+  <g text-anchor="middle">
+    <text x="199" y="33" font-family="'Songti SC','Noto Serif CJK SC',SimSun,serif" font-size="23" letter-spacing="1" clip-path="url(#ink)">我把靠窗的位置，留给好奇心。</text>
+    <text class="translation" x="199" y="58" font-family="Georgia,'Times New Roman',serif" font-size="17" font-style="italic">I save the window seat for curiosity.</text>
+  </g>
+</svg>
+"""
+
+
 if __name__ == "__main__":
     for mobile in (False, True):
         for still in (False, True):
             name = "profile-header" + ("-mobile" if mobile else "") + ("-still" if still else "")
             (ASSETS / f"{name}.svg").write_bytes(header(mobile, still).encode("utf-8"))
+    for still in (False, True):
+        name = "window-seat-still" if still else "window-seat"
+        (ASSETS / f"{name}.svg").write_bytes(window_seat(still).encode("utf-8"))
