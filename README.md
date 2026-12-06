@@ -1,7 +1,8 @@
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/cafe-camera-still.webp">
-    <img src="assets/cafe-camera.webp" width="100%" alt="WarmCafé 暖咖。镜头推向亮着灯的咖啡馆橱窗，墙上字标逐笔显现，随后镜头拉远，字标淡去。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/cafe-camera-hd-still.webp">
+    <source type="image/avif" srcset="assets/cafe-camera-hd.avif">
+    <img src="assets/cafe-camera-hd.webp" width="100%" alt="WarmCafé 暖咖。镜头推向亮着灯的咖啡馆橱窗，墙上字标逐笔显现，随后镜头拉远，字标淡去。">
   </picture>
 </p>
 

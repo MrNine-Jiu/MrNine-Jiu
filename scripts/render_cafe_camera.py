@@ -7,6 +7,11 @@ import cv2
 import numpy as np
 from PIL import Image
 
+# Older Pillow releases need the external AVIF plugin to register its encoder.
+Image.init()
+if "AVIF" not in Image.SAVE_ALL:
+    import pillow_avif
+
 from render_cafe import ASSETS, ease, letter_mask
 
 
@@ -22,20 +27,28 @@ def read_shot(path):
             frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
     finally:
         cap.release()
-    if len(frames) < 2 or rate <= 0 or frames[0].shape[:2] != (320, 960):
-        raise ValueError("Expected the 960 × 320 café push-in with a valid frame rate.")
+    if len(frames) < 2 or rate <= 0:
+        raise ValueError("Expected a café push-in with at least two frames and a valid frame rate.")
+    height, width = frames[0].shape[:2]
+    if width != 3 * height:
+        raise ValueError("The original café banner has a 3:1 aspect ratio.")
     return frames, rate
 
 
 def wall_transforms(frames):
     # Estimate each pose relative to the first frame to avoid cumulative drift.
-    first = cv2.cvtColor(frames[0], cv2.COLOR_RGB2GRAY)
+    def tracking_image(frame):
+        # Landmarks are in 960-wide reference coordinates; render at source resolution.
+        return cv2.resize(cv2.cvtColor(frame, cv2.COLOR_RGB2GRAY), (960, 320),
+                          interpolation=cv2.INTER_AREA)
+
+    first = tracking_image(frames[0])
     facade = np.zeros_like(first)
     facade[40:300, :520] = 255
     pts = cv2.goodFeaturesToTrack(first, 700, .005, 6, mask=facade)
     transforms = [np.eye(2, 3)]
     for i, frame in enumerate(frames[1:], 1):
-        current = cv2.cvtColor(frame, cv2.COLOR_RGB2GRAY)
+        current = tracking_image(frame)
         found, status, _ = cv2.calcOpticalFlowPyrLK(first, current, pts, None,
                                                    winSize=(31, 31), maxLevel=4)
         good = status.ravel().astype(bool)
@@ -76,7 +89,8 @@ class Wordmark:
         alpha = self.alpha * opacity
         # Warp premultiplied ink to avoid a dark halo at the antialiased edges.
         ink = np.dstack((self.ink*alpha[..., None], alpha))
-        warped = cv2.warpAffine(ink, camera @ self.placement, frame.shape[1::-1],
+        to_screen = (frame.shape[1] / 960) * (camera @ self.placement)
+        warped = cv2.warpAffine(ink, to_screen, frame.shape[1::-1],
                                 flags=cv2.INTER_LINEAR)
         coverage = warped[..., 3:]
         rgb = warped[..., :3] + frame * (1-coverage)
@@ -94,8 +108,17 @@ def render(source):
                  for tick, i in enumerate(order)]
     ticks = [round(1000*i/rate) for i in range(len(order)+1)]
     durations = [b-a for a, b in zip(ticks, ticks[1:])]
-    animation[last].save(ASSETS / "cafe-camera-still.webp", quality=92, method=6)
-    animation[0].save(ASSETS / "cafe-camera.webp", save_all=True,
+    del frames
+    animation[last].save(ASSETS / "cafe-camera-hd-still.webp", quality=92, method=6)
+    animation[0].save(ASSETS / "cafe-camera-hd.avif", format="AVIF", save_all=True,
+                      append_images=animation[1:], duration=durations, loop=0,
+                      quality=65, speed=6, max_threads=3, subsampling="4:2:0")
+    # Use the same cut for browsers requiring WebP. The smaller fallback limits
+    # the download on those devices while preserving high-density desktop detail.
+    if animation[0].width > 1440:
+        for i, frame in enumerate(animation):
+            animation[i] = frame.resize((1440, 480), Image.Resampling.LANCZOS)
+    animation[0].save(ASSETS / "cafe-camera-hd.webp", save_all=True,
                       append_images=animation[1:], duration=durations, loop=0,
                       quality=77, method=4, kmin=4, kmax=6)
 

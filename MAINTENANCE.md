@@ -4,9 +4,9 @@
 
 ## 橱窗横幅
 
-首页横幅 `assets/cafe-camera.webp` 使用作者提供的橱窗推近镜头。原片为 960 × 320、每秒 30 帧。播放到最近处后倒放返回，两端各经过一次，一轮约 6.07 秒。字标取自首版插画 `assets/cafe-still.webp`，通过跟踪墙面特征点随镜头移动。推近时从左到右先描边再填色，拉远时整行逐渐淡出。开启减少动态效果时显示带完整字标的近景 `assets/cafe-camera-still.webp`。
+首页横幅使用作者提供的 1920 × 640 高清橱窗镜头，每秒 30 帧。支持动态 AVIF 的浏览器播放原分辨率的 `assets/cafe-camera-hd.avif`，其他浏览器可播放同一高清片源导出的 1440 × 480 动态 WebP（`assets/cafe-camera-hd.webp`）。播放到最近处后倒放返回，两端各经过一次，一轮约 6.07 秒。字标取自首版插画 `assets/cafe-still.webp`，通过跟踪墙面特征点随镜头移动。推近时从左到右先描边再填色，拉远时整行逐渐淡出。开启减少动态效果时显示带完整字标的近景 `assets/cafe-camera-hd-still.webp`。
 
-取得原始正播 MP4 后，从仓库根目录运行 `python scripts/render_cafe_camera.py "path/to/cafe.mp4"`，可同时导出动图与静帧。
+生成环境需要 Pillow、NumPy 和 opencv-python，缺少 AVIF 编码器的 Pillow 版本还需安装 `pillow-avif-plugin`。取得原始高清正播 MP4 后，从仓库根目录运行 `python scripts/render_cafe_camera.py "path/to/cafe.mp4"`，可导出两种动图与高清静帧。
 
 ## 双语题记与格言
 
