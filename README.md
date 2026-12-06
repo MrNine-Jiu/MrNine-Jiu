@@ -27,7 +27,7 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
 
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (width &gt;= 1250px)" srcset="assets/paper-plane-breeze.webp" width="55%">
+    <source media="(prefers-reduced-motion: no-preference) and (width &gt;= 1250px)" srcset="assets/paper-plane-strands.webp" width="55%">
     <source media="(width &gt;= 1250px)" srcset="assets/paper-plane.webp" width="55%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
@@ -36,7 +36,7 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
 
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (1090px &lt;= width &lt; 1250px), (prefers-reduced-motion: no-preference) and (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane-breeze.webp" width="53%">
+    <source media="(prefers-reduced-motion: no-preference) and (1090px &lt;= width &lt; 1250px), (prefers-reduced-motion: no-preference) and (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane-strands.webp" width="53%">
     <source media="(1090px &lt;= width &lt; 1250px), (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane.webp" width="53%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
@@ -45,26 +45,26 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
 
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (910px &lt;= width &lt; 1090px), (prefers-reduced-motion: no-preference) and (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane-breeze.webp" width="52%">
+    <source media="(prefers-reduced-motion: no-preference) and (910px &lt;= width &lt; 1090px), (prefers-reduced-motion: no-preference) and (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane-strands.webp" width="52%">
     <source media="(910px &lt;= width &lt; 1090px), (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane.webp" width="52%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   You reach the last line of a story and look up.
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (815px &lt;= width &lt; 910px), (prefers-reduced-motion: no-preference) and (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-breeze.webp" width="54%">
+    <source media="(prefers-reduced-motion: no-preference) and (815px &lt;= width &lt; 910px), (prefers-reduced-motion: no-preference) and (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-strands.webp" width="54%">
     <source media="(815px &lt;= width &lt; 910px), (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane.webp" width="54%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   There’s a shelf within arm’s reach.
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (768px &lt;= width &lt; 815px), (prefers-reduced-motion: no-preference) and (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-breeze.webp" width="54%">
+    <source media="(prefers-reduced-motion: no-preference) and (768px &lt;= width &lt; 815px), (prefers-reduced-motion: no-preference) and (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-strands.webp" width="54%">
     <source media="(768px &lt;= width &lt; 815px), (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane.webp" width="54%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
   <em>And the next book is yours to choose.</em>
   <picture>
     <source media="(width &gt;= 360px)" srcset="assets/spacer.svg" width="0">
-    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/paper-plane-breeze.webp" width="86%">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/paper-plane-strands.webp" width="86%">
     <img align="right" src="assets/paper-plane.webp" width="86%" alt="黑白漫画：戴月牙发夹的短发少女托着脸，看一架纸飞机从眼前飞过。">
   </picture>
 </p>

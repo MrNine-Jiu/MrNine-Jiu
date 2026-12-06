@@ -31,9 +31,11 @@ python scripts/render_typewriter.py
 
 ### 风动与眨眼
 
-原画是平面插画。渲染脚本在原画坐标中分别处理迎风的长发束、颈后的短发和左右眼。发根固定，越靠近发梢，向左和向上的位移越大。不同位置有相位差。双眼共用眨眼时间线，眼睑从上下两侧遮住瞳孔，合上后停约 0.3 秒再睁开。纸飞机、发夹与面板边框固定。
+可编辑的分层原稿在 `scripts/art/manga-hair.ora`，可用 Krita 或 GIMP 打开。13 层透明发丝分别覆盖头顶、后脑、颈后发梢、迎风碎发、扇形发束、手边的卷发、远侧鬓角、三组刘海、贴脸细发、侧发和耳前碎发。人物与纸面共用固定底层，月牙发夹单独叠在头发上方。隐藏的手和耳遮罩负责前后遮挡。
 
-`assets/paper-plane-breeze.webp` 在浏览器中循环 8 秒，每秒 20 帧。`scripts/render_manga.py` 读取原画与已对齐的闭眼局部 `scripts/art/manga-closed-eyes.webp`，运行后会重新生成动图。下次更换漫画时，需要重新标定发束区域、眼角位置和闭眼图层。
+`scripts/manga_hair.py` 的 `LOCKS` 为每组发束指定发根、发梢、水平摆幅、抬升幅度和延迟。发根与眉线、耳廓、手指、颈线的交接处有固定约束。改风力时可以先调某一束，放大看发梢扫过皮肤时轮廓是否连贯。左右眼沿用 `scripts/art/manga-closed-eyes.webp` 的闭眼原稿和同一条眨眼时间线，合眼停约 0.3 秒后睁开。
+
+安装 Pillow、NumPy 和 opencv-python 后，从仓库根目录运行 `python scripts/render_manga.py` 即可重新生成 `assets/paper-plane-strands.webp`。它以 960 × 480、每秒 20 帧循环 8 秒。运行 `python scripts/check_manga.py` 可逐帧核对颈线、手和脸部的固定轮廓、眨眼、发束位移和首尾衔接。减少动态效果时，主页使用原尺寸静态插画 `assets/paper-plane.webp`。
 
 <details>
 <summary>闭眼关键帧生成提示词</summary>

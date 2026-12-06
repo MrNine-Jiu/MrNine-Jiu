@@ -6,6 +6,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from manga_hair import HairRig, smooth
+
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 ORIGINAL = (1774, 887)
 OUT = (960, 480)
@@ -13,56 +15,10 @@ STEP_MS = 50
 FRAMES = 160
 
 
-def smooth(value):
-    value = np.clip(value, 0, 1)
-    return value * value * (3 - 2 * value)
-
-
-class Hair:
-    """A local warp pinned to the scalp. Coordinates are in original artwork pixels."""
-
-    def __init__(self, base, box, section):
-        x0, y0, x1, y1 = box
-        self.box = np.s_[y0:y1, x0:x1]
-        self.patch = base[self.box]
-        self.v, self.u = np.indices(self.patch.shape, dtype=np.float32)
-        x, y = self.u + x0, self.v + y0
-        if section == "fringe":
-            # In the left fan, the fine flight hairs, middle ribbons and lower locks
-            # reach different distances from their roots. The cheek and hand stay pinned.
-            free = smooth((994 - x) / 347) * smooth((y - 15) / 157)
-            free *= smooth((x - 503) / 39) * smooth((664 - y) / 50)
-            root = 1 - smooth((x - 897) / 60) * smooth((y - 461) / 55)
-            free *= root
-            self.dx = 40 * free
-            self.dy = 18 * free
-            self.phase = (994 - x) / 295 + (y - 265) / 183
-        else:
-            # Short nape locks follow the same gust later. Keep the ear, collar,
-            # moon clip and panel border fixed.
-            free = smooth((y - 438) / 172) * smooth((663 - y) / 26)
-            free *= smooth((x - 1392) / 85) * smooth((1756 - x) / 62)
-            self.dx = 22 * free
-            self.dy = 9 * free
-            self.phase = 1.4 + (y-470) / 125 + (x-1490) / 218
-
-    def draw(self, canvas, t):
-        # One long gust and two shorter ripples. Delayed tips lift and settle
-        # along an arc; the source is sampled backwards as the ink travels left.
-        wave = (0.50 + 0.27 * np.sin(t - self.phase)
-                + 0.17 * np.sin(2*t - self.phase*.8)
-                + 0.06 * np.sin(4*t - self.phase*1.4))
-        lift = (0.48 + 0.31 * np.sin(t - self.phase - .7)
-                + 0.21 * np.sin(3*t - self.phase - .4))
-        canvas[self.box] = cv2.remap(self.patch, self.u + self.dx*wave,
-                                     self.v + self.dy*lift, cv2.INTER_CUBIC,
-                                     borderMode=cv2.BORDER_REPLICATE)
-
-
 class Eyelid:
     """Two registered ink poses over a stationary eyeball; both lids meet at the closed lash."""
 
-    def __init__(self, base, closed_art, polygon, landmarks):
+    def __init__(self, base, body, closed_art, polygon, landmarks):
         points = np.array(polygon, dtype=np.int32)
         x0, y0 = points.min(axis=0) - 4
         x1, y1 = points.max(axis=0) + 5
@@ -73,6 +29,9 @@ class Eyelid:
         mask = np.zeros(self.open.shape, np.uint8)
         cv2.fillPoly(mask, [points - [x0,y0]], 255)
         self.mask = cv2.GaussianBlur(mask, (0,0), 1.25).astype(np.float32) / 255
+        # Apply the eyelid ink delta to the face plate, before the bangs go on.
+        # An eyelid pose must never stamp a piece of the original fringe back in.
+        self.mask *= np.clip(1 - np.abs(body[self.box].astype(np.float32) - self.open)/24, 0, 1)
         # Columns give x, open upper lash, open lower rim, and the drawn closed lash.
         pts = np.array(landmarks)
         self.upper, self.lower, self.seam = [
@@ -100,7 +59,7 @@ class Eyelid:
         moving = moving*(1-top) + lid*top
         contact = smooth((closure-.74)/.26)
         moving = moving*(1-contact) + self.closed*contact
-        canvas[self.box] = np.rint(self.open*(1-self.mask) + moving*self.mask).astype(np.uint8)
+        canvas[self.box] = np.rint(np.clip(canvas[self.box] + (moving-self.open)*self.mask, 0, 255)).astype(np.uint8)
 
 
 def blink(t):
@@ -119,17 +78,16 @@ class Manga:
         if image.size != ORIGINAL:
             raise ValueError("Update the hair and eyelid landmarks for the new panel size.")
         self.base = np.array(image.convert("L"))
-        self.hair = [Hair(self.base, (485, 12, 1000, 669), "fringe"),
-                     Hair(self.base, (1384, 428, 1760, 668), "nape")]
+        self.hair = HairRig(ASSETS.parent / "scripts/art/manga-hair.ora")
         closed_art = np.array(Image.open(ASSETS.parent / "scripts/art/manga-closed-eyes.webp").convert("L"))
         self.eyes = [
-            Eyelid(self.base, closed_art,
+            Eyelid(self.base, self.hair.body, closed_art,
                    [(977,332),(990,313),(1004,304),(1026,303),(1046,310),(1065,320),
                     (1080,335),(1078,357),(1049,369),(1023,384),(1009,390),(999,383),(993,356)],
                    [(979,331,331,332),(993,327,364,365),(1005,324,383,362),
                     (1015,319,381,359),(1030,320,370,355),(1047,323,362,347),
                     (1064,331,355,341),(1078,338,342,339)]),
-            Eyelid(self.base, closed_art,
+            Eyelid(self.base, self.hair.body, closed_art,
                    [(1150,274),(1162,247),(1181,229),(1207,222),(1233,224),(1262,228),
                     (1292,233),(1310,243),(1337,244),(1337,254),(1311,273),
                     (1280,291),(1240,308),(1195,320),(1177,323),(1167,301)],
@@ -139,19 +97,21 @@ class Manga:
                     (1335,249,250,249)]),
         ]
 
-    def frame(self, index):
-        canvas = self.base.copy()
-        for layer in self.hair:
-            layer.draw(canvas, tau * index / FRAMES)
+    def full_frame(self, index):
+        canvas = self.hair.body.copy()
         closure = blink(index * STEP_MS / 1000)
         for lid in self.eyes:
             lid.draw(canvas, closure)
-        return Image.fromarray(cv2.resize(canvas, OUT, interpolation=cv2.INTER_AREA))
+        self.hair.draw(canvas, tau * index / FRAMES)
+        return canvas
+
+    def frame(self, index):
+        return Image.fromarray(cv2.resize(self.full_frame(index), OUT, interpolation=cv2.INTER_AREA))
 
 
 if __name__ == "__main__":
     scene = Manga()
     frames = [scene.frame(i) for i in range(FRAMES)]
-    frames[0].save(ASSETS / "paper-plane-breeze.webp", save_all=True,
+    frames[0].save(ASSETS / "paper-plane-strands.webp", save_all=True,
                    append_images=frames[1:], duration=STEP_MS, loop=0,
                    quality=80, minimize_size=True, kmin=0, kmax=0, method=4)
