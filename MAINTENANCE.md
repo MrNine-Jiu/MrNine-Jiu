@@ -2,21 +2,36 @@
 
 个人资料页读取公开同名仓库 `MrNine-Jiu/MrNine-Jiu` 默认分支的 `README.md`。从最新 `main` 建分支，验收桌面和手机后再发布。[GitHub 主页 README 说明](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
 
-## 横幅和题记
+## 橱窗横幅
 
-`scripts/draw_header.py` 使用 Python 3 标准库绘制横幅与双语题记。横幅按屏幕宽度切换构图，保留暖咖的格言原文。题记以 12 秒为一个循环，先打出中文，停留后快速回删，再以同样的方式显示英文。光标与文字共用逐字步进的时间线。系统开启减少动态效果时，两个位置均选用静态 SVG。修改文字时同步更新 README 中的图片替代文字。在仓库根目录重新生成并提交对应的 SVG 文件。
+静态封面 `assets/cafe-still.webp` 来自项目首版插画。十秒循环使用同一构图，字标从原画轮廓显色，壁灯和台灯各按自己的节奏短暂变暗，花枝绕茎部轻摆，白猫的双耳有错开的动作。重新渲染时，`scripts/art/sign-wall.webp` 提供字标下方的墙面纹理。桌面和手机均使用完整的 3∶1 原图；开启减少动态效果时显示静帧。
+
+## 双语题记
+
+题记使用带透明背景的无损 WebP。每帧只绘制当前前缀，逐字打出、停留、逐字回删，再切换语言。中英文每个字符的打字时间分别为 160 和 125 毫秒，回删分别为 62 和 42 毫秒。明暗主题各有一种字色，静态版本同时显示两种语言。
+
+在仓库根目录用 Python 3 安装以下依赖并重新导出。题记默认使用 Windows 的微软雅黑粗体与 Consolas 粗体。其他系统可通过 `--chinese-font` 和 `--latin-font` 指向本地粗体字体文件。
 
 ```sh
-python scripts/draw_header.py
+python -m pip install Pillow numpy opencv-python
+python scripts/render_cafe.py
+python scripts/render_typewriter.py
 ```
 
-## 双语正文
+## 空邮折笺
 
-「关于暖咖」记录生活理念，「最近在想」记录正在酝酿的想法。两节都以中文起笔，英文另起一段，可直接选取、搜索和翻译。版面节奏参考[小靠的个人主页](https://github.com/XiaoCow666)。
+「关于暖咖」和「最近在想」沿用 C 稿的红蓝航空邮纹与邮票插画。章签有桌面和手机图，正文仍是可选取的文字。英文使用 GitHub 原生折叠控件，第一封默认收起，第二封摊开，使中英文都能绕图阅读。「最近在想」第一句占整行，随后从右侧浮入插画，让余下的文字沿左侧续读。底部清除浮动，让下一块内容正常起行。
 
-## 页脚漫画
+## 页角漫画
 
-`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。它位于 README 最末一段，靠右排版。桌面显示宽度为正文的 64%，手机目标宽度为 256 像素，始终按原图比例缩放。黑白画面以戴月牙发夹的短发少女为主，纸飞机与发丝构成交代风向的两处细节。页角留白的处理参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
+`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。戴月牙发夹的短发少女目送纸飞机经过。页角构图参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
+
+<details>
+<summary>字标底图生成提示词</summary>
+
+Clean plate for animation. Edit the provided exact wide 3:1 WarmCafé illustration. Erase just the large cream italic WarmCafé lettering and its shadow from the dark teal plaster wall on the LEFT. Continue the same painterly dark teal textured wall through the erasure. Keep the EXACT same framing extents, scale, proportions, composition, camera, all lamps with warm light, awning, hydrangeas, cropped right plant and sleeping white cat at the original pixel positions. It will be used for a few ink pixels only under the title. No text, signature, new objects, visual redesign or border. Wide 3:1 landscape opaque output.
+
+</details>
 
 <details>
 <summary>插画生成提示词</summary>
