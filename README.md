@@ -25,10 +25,40 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
 
 最近常想，一张网页若有了纵深，翻到下一页，会不会就像推开一扇门？我想从 3D 建模和小游戏练起，先造一间可以走进去的书房。故事读到末尾，一抬头，书架就在手边。下一本读什么，留给来访的人自己选。
 
-Lately I’ve been daydreaming about a web page deep enough to step inside. What if turning the page meant opening a door?
+<p>
+  <picture>
+    <source media="(width &gt;= 1250px)" srcset="assets/paper-plane.webp" width="55%">
+    <img align="right" src="assets/spacer.svg" width="0" alt="">
+  </picture>
+  Lately I’ve been daydreaming about a web page deep enough to step inside. What if turning the page meant opening a door?
+</p>
 
-I want to learn 3D modeling and try my hand at making little games. I keep picturing a reading room you could wander into.
+<p>
+  <picture>
+    <source media="(1090px &lt;= width &lt; 1250px), (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane.webp" width="53%">
+    <img align="right" src="assets/spacer.svg" width="0" alt="">
+  </picture>
+  I want to learn 3D modeling and try my hand at making little games. I keep picturing a reading room you could wander into.
+</p>
 
-<p>You reach the last line of a story and look up. There’s a shelf within arm’s reach.</p>
-
-<p align="right"><em>And the next book is yours to choose.</em> <picture><source media="(max-width: 600px)" srcset="assets/paper-plane.webp" width="86%"><img align="middle" src="assets/paper-plane.webp" width="60%" alt="黑白漫画：戴月牙发夹的短发少女托着脸，看一架纸飞机从眼前飞过。"></picture></p>
+<p>
+  <picture>
+    <source media="(910px &lt;= width &lt; 1090px), (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane.webp" width="52%">
+    <img align="right" src="assets/spacer.svg" width="0" alt="">
+  </picture>
+  You reach the last line of a story and look up.
+  <picture>
+    <source media="(815px &lt;= width &lt; 910px), (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane.webp" width="54%">
+    <img align="right" src="assets/spacer.svg" width="0" alt="">
+  </picture>
+  There’s a shelf within arm’s reach.
+  <picture>
+    <source media="(768px &lt;= width &lt; 815px), (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane.webp" width="54%">
+    <img align="right" src="assets/spacer.svg" width="0" alt="">
+  </picture>
+  <em>And the next book is yours to choose.</em>
+  <picture>
+    <source media="(width &gt;= 360px)" srcset="assets/spacer.svg" width="0">
+    <img align="right" src="assets/paper-plane.webp" width="86%" alt="黑白漫画：戴月牙发夹的短发少女托着脸，看一架纸飞机从眼前飞过。">
+  </picture>
+</p>

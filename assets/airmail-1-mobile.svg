@@ -10,20 +10,20 @@
       to   { transform: translateX(27px); }
     }
     @keyframes stamp-rock {
-      0%, 68%, 100% { transform: rotate(0); }
-      76% { transform: rotate(-5deg); }
-      85% { transform: rotate(3deg); }
-      92% { transform: rotate(-1deg); }
+      0%, 58%, 100% { transform: rotate(0); }
+      68% { transform: rotate(-5deg); }
+      80% { transform: rotate(3deg); }
+      90% { transform: rotate(-1deg); }
     }
     @keyframes seal-rock {
-      0%, 68%, 100% { transform: rotate(0); }
-      78% { transform: rotate(3deg); }
-      88% { transform: rotate(-2deg); }
+      0%, 58%, 100% { transform: rotate(0); }
+      71% { transform: rotate(3deg); }
+      84% { transform: rotate(-2deg); }
     }
     @media (prefers-reduced-motion: no-preference) {
       .stripe { animation: mail-stripe 2.7s linear infinite; }
-      .stamp  { transform-origin: 22px 10px; animation: stamp-rock 4.8s ease-in-out infinite; }
-      .seal   { transform-origin: 0 0; animation: seal-rock 4.8s ease-in-out infinite; }
+      .stamp  { transform-origin: 22px 10px; animation: stamp-rock 3.6s ease-in-out infinite; }
+      .seal   { transform-origin: 0 0; animation: seal-rock 3.6s ease-in-out infinite; }
     }
   </style>
   </defs>
