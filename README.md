@@ -10,7 +10,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/window-seat-still.svg">
-    <img src="assets/window-seat.svg" width="398" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity.">
+    <img src="assets/window-seat.svg" width="416" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity.">
   </picture>
 </p>
 
@@ -18,17 +18,17 @@
 
 我向往的自由，大约是车票上写着终点，心里却还留着中途下车的余地。想去远一点的地方，看清晨的光落在谁家的窗台上。也愿为一个有趣的问题坐到天黑，把那些一闪而过的念头，慢慢做成手里能用的东西。
 
-My idea of freedom is a train ticket with a destination and the chance to get off halfway. I’d like to travel far enough to see morning light on an unfamiliar windowsill. I’d be just as happy spending an evening with a good question, making something useful out of a thought that might otherwise slip away.
+To me, freedom is a ticket to the end of the line and a little town worth getting off for. I’d go a long way just to see where the morning light falls on someone else’s windowsill. Give me a good question, though, and I could sit with it till dark, working a fleeting thought into something I can hold in my hands and put to use.
 
 ## 最近在想 · On my mind
 
 最近常想，一张网页若有了纵深，翻到下一页，会不会就像推开一扇门？我想从 3D 建模和小游戏练起，先造一间可以走进去的书房。故事读到末尾，一抬头，书架就在手边。下一本读什么，留给来访的人自己选。
 
-Lately I’ve been wondering what it would feel like to open a door where you’d usually turn a page. I want to learn 3D modeling and try my hand at making games. I’d start with a reading room on the web. You finish a story, look up, and there’s a shelf within reach. You pick what comes next.
+Lately I’ve been daydreaming about a web page deep enough to step inside. What if turning the page meant opening a door? I want to learn 3D modeling and try my hand at making little games. I keep picturing a reading room you could wander into. You reach the last line of a story and look up. There’s a shelf within arm’s reach, and the next book is yours to choose.
 
 <p align="right">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/paper-plane.webp" width="224">
-    <img src="assets/paper-plane.webp" width="54%" alt="黑白漫画：戴月牙发夹的短发少女托着脸，看一架纸飞机从眼前飞过。">
+    <source media="(max-width: 600px)" srcset="assets/paper-plane.webp" width="256">
+    <img src="assets/paper-plane.webp" width="64%" alt="黑白漫画：戴月牙发夹的短发少女托着脸，看一架纸飞机从眼前飞过。">
   </picture>
 </p>

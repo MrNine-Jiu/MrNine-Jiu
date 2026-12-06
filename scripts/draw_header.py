@@ -98,26 +98,55 @@ def header(mobile, still):
 
 
 def window_seat(still):
-    motion = "" if still else """
-    .reveal { animation: write-in 1.7s steps(14, end) both; }
-    .translation { animation: appear 900ms 650ms ease-out both; }
-    @keyframes write-in { from { width: 0 } to { width: 356px } }
-    @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
-    @media (prefers-reduced-motion: reduce) { .reveal, .translation { animation: none } }
-    """
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="398" height="74" viewBox="0 0 398 74" role="img" aria-labelledby="title">
-  <title id="title">我把靠窗的位置，留给好奇心。 / I save the window seat for curiosity.</title>
-  <style>
-    text {{ fill: #38675f }}
-    .translation {{ fill: #566866 }}
-    @media (prefers-color-scheme: dark) {{ text {{ fill: #b3d9ce }} .translation {{ fill: #aac0b9 }} }}
-{motion.strip()}
+    chinese = "我把靠窗的位置，留给好奇心。"
+    english = "I save the window seat for curiosity."
+    title = f"{chinese} / {english}"
+    resting = f"""<g text-anchor="middle">
+    <text x="208" y="29" class="chinese">{chinese}</text>
+    <text x="208" y="54" class="translation">{english}</text>
+  </g>"""
+    styles = """
+    text, .caret { fill: #38675f }
+    .chinese { font: 23px 'Songti SC','Noto Serif CJK SC',SimSun,serif }
+    .english { font: 18px 'Courier New',monospace }
+    .translation { font: italic 17px Georgia,serif }
+    @media (prefers-color-scheme: dark) { text, .caret { fill: #b3d9ce } }"""
+    layers = []
+    if not still:
+        styles += """
+    .rest { display: none }
+    .caret { animation: blink 1s steps(1,end) infinite }
+    @keyframes blink { 0%,55% { opacity: 1 } 65%,100% { opacity: 0 } }
+    @keyframes zh-active { 0%,46% { visibility: visible } 47%,100% { visibility: hidden } }
+    @keyframes en-active { 0%,46% { visibility: hidden } 47%,100% { visibility: visible } }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none } .rest { display: inline } }"""
+        # Both masks and carets follow the same character grid on a shared 12-second clock.
+        for tag, family, words, advance, phases in (
+            ("zh", "chinese", chinese, 23, (3, 22, 37, 44)),
+            ("en", "english", english, 10.5, (49, 72, 89, 97)),
+        ):
+            start, typed, erase, empty = phases
+            width = len(words) * advance
+            left = (416 - width) / 2
+            styles += f"""
+    .{tag}-travel {{ animation: {tag}-type 12s linear infinite }}
+    .{tag}-layer {{ animation: {tag}-active 12s steps(1,end) infinite }}
+    @keyframes {tag}-type {{
+      0%,{start}% {{ transform: translateX(0); animation-timing-function: steps({len(words)},end) }}
+      {typed}%,{erase}% {{ transform: translateX({width}px); animation-timing-function: steps({len(words)},end) }}
+      {empty}%,100% {{ transform: translateX(0) }}
+    }}"""
+            layers.append(f"""<g transform="translate({left} 0)" class="{tag}-layer">
+    <defs><clipPath id="{tag}-ink"><rect class="{tag}-travel" x="-{width}" width="{width}" height="68"/></clipPath></defs>
+    <text class="{family}" x="0" y="41" textLength="{width}" lengthAdjust="spacingAndGlyphs" clip-path="url(#{tag}-ink)">{words}</text>
+    <g class="{tag}-travel"><rect class="caret" x="1" y="21" width="1.5" height="24"/></g>
+  </g>""")
+    drawing = resting if still else f'<g class="motion">{"".join(layers)}</g><g class="rest">{resting}</g>'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="416" height="68" viewBox="0 0 416 68" role="img" aria-labelledby="title">
+  <title id="title">{title}</title>
+  <style>{styles}
   </style>
-  <defs><clipPath id="ink"><rect class="reveal" x="21" width="356" height="44"/></clipPath></defs>
-  <g text-anchor="middle">
-    <text x="199" y="33" font-family="'Songti SC','Noto Serif CJK SC',SimSun,serif" font-size="23" letter-spacing="1" clip-path="url(#ink)">我把靠窗的位置，留给好奇心。</text>
-    <text class="translation" x="199" y="58" font-family="Georgia,'Times New Roman',serif" font-size="17" font-style="italic">I save the window seat for curiosity.</text>
-  </g>
+  {drawing}
 </svg>
 """
 

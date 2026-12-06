@@ -4,7 +4,7 @@
 
 ## 横幅和题记
 
-`scripts/draw_header.py` 使用 Python 3 标准库绘制横幅与双语题记。横幅按屏幕宽度切换构图，保留暖咖的格言原文。题记中，中文逐字显现，英文随后淡入，播完即停。系统开启减少动态效果时，两个位置均选用静态 SVG。修改文字时同步更新 README 中的图片替代文字。在仓库根目录重新生成并提交对应的 SVG 文件。
+`scripts/draw_header.py` 使用 Python 3 标准库绘制横幅与双语题记。横幅按屏幕宽度切换构图，保留暖咖的格言原文。题记以 12 秒为一个循环，先打出中文，停留后快速回删，再以同样的方式显示英文。光标与文字共用逐字步进的时间线。系统开启减少动态效果时，两个位置均选用静态 SVG。修改文字时同步更新 README 中的图片替代文字。在仓库根目录重新生成并提交对应的 SVG 文件。
 
 ```sh
 python scripts/draw_header.py
@@ -16,7 +16,7 @@ python scripts/draw_header.py
 
 ## 页脚漫画
 
-`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。它位于 README 最末一段，靠右排版。黑白画面以戴月牙发夹的短发少女为主，纸飞机与发丝构成交代风向的两处细节。页角留白的处理参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
+`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。它位于 README 最末一段，靠右排版。桌面显示宽度为正文的 64%，手机目标宽度为 256 像素，始终按原图比例缩放。黑白画面以戴月牙发夹的短发少女为主，纸飞机与发丝构成交代风向的两处细节。页角留白的处理参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
 
 <details>
 <summary>插画生成提示词</summary>
