@@ -51,9 +51,29 @@ def render(chinese_font, latin_font):
                        lossless=True, method=4, loop=0, background=(0, 0, 0, 0))
 
 
+def render_motto(chinese_font):
+    # The opening clause is native Markdown. Only its ending takes ink, once.
+    phrase = "生存只是底色，并非目的。"
+    font = ImageFont.truetype(chinese_font, 16*DENSITY)
+    for theme, color in COLORS.items():
+        frames = []
+        for end in range(len(phrase) + 1):
+            frame = Image.new("RGBA", (196*DENSITY, 22*DENSITY))
+            pen = ImageDraw.Draw(frame)
+            pen.text((0, 19*DENSITY), phrase[:end], anchor="ls", font=font, fill=color)
+            if end < len(phrase):
+                x = round(font.getlength(phrase[:end])) + DENSITY
+                pen.rectangle((x, 6*DENSITY, x+DENSITY-1, 20*DENSITY), fill=color)
+            frames.append(frame)
+        frames[0].save(ASSETS / f"motto-ink-{theme}.webp", save_all=True,
+                       append_images=frames[1:], duration=[300] + [135]*(len(phrase)-1) + [900],
+                       lossless=True, method=4, loop=1, background=(0, 0, 0, 0))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chinese-font", default="C:/Windows/Fonts/msyhbd.ttc")
     parser.add_argument("--latin-font", default="C:/Windows/Fonts/consolab.ttf")
     args = parser.parse_args()
     render(args.chinese_font, args.latin_font)
+    render_motto(args.chinese_font)
