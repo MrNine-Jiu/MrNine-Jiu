@@ -17,7 +17,6 @@
 ```sh
 python -m pip install Pillow numpy opencv-python
 python scripts/render_cafe.py
-python scripts/render_manga.py
 python scripts/render_typewriter.py
 ```
 
@@ -27,15 +26,15 @@ python scripts/render_typewriter.py
 
 ## 页角漫画
 
-`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。戴月牙发夹的短发少女目送纸飞机经过。中文独占一段。下方三段英文保留为可选择的正文。所有环绕位置共用同一张动图。开启减少动态效果时改为同一比例的原画。用 `<picture>` 按窗口宽度选择它从哪一句开始靠右浮动。宽屏从第一句开始环绕，空间越少，越多前文占满整行。最窄时先读完英文，再看右下角的漫画。未选中的位置使用零宽透明图。断点兼顾 GitHub 在 768 像素开始显示的个人资料侧栏。更改英文或图片比例后，应在各断点两侧检查中文在图上方、英文末行不低于图底、漫画贴齐右边缘。页角构图参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
+`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。戴月牙发夹的短发少女目送纸飞机经过。中文独占一段。下方三段英文保留为可选择的正文。所有环绕位置共用作者提供的 Live2D 成片。主页播放用的 `assets/paper-plane-live2d.webp` 为 960 × 480，按原速每秒 30 帧播放，126 帧共 4.2 秒，播完自动从头循环。开启减少动态效果时，使用同一成片的首帧 `assets/paper-plane-live2d-still.webp`。用 `<picture>` 按窗口宽度选择它从哪一句开始靠右浮动。宽屏从第一句开始环绕，空间越少，越多前文占满整行。最窄时先读完英文，再看右下角的漫画。未选中的位置使用零宽透明图。断点兼顾 GitHub 在 768 像素开始显示的个人资料侧栏。更改英文或图片比例后，应在各断点两侧检查中文在图上方、英文末行不低于图底、漫画贴齐右边缘。页角构图参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
 
-### 风动与眨眼
+### 早期手绘风动与眨眼
 
 可编辑的分层原稿在 `scripts/art/manga-hair.ora`，可用 Krita 或 GIMP 打开。13 层透明发丝分别覆盖头顶、后脑、颈后发梢、迎风碎发、扇形发束、手边的卷发、远侧鬓角、三组刘海、贴脸细发、侧发和耳前碎发。人物与纸面共用固定底层，月牙发夹单独叠在头发上方。隐藏的手和耳遮罩负责前后遮挡。
 
 `scripts/manga_hair.py` 的 `LOCKS` 为每组发束指定发根、发梢、水平摆幅、抬升幅度和延迟。发根与眉线、耳廓、手指、颈线的交接处有固定约束。改风力时可以先调某一束，放大看发梢扫过皮肤时轮廓是否连贯。左右眼沿用 `scripts/art/manga-closed-eyes.webp` 的闭眼原稿和同一条眨眼时间线，合眼停约 0.3 秒后睁开。
 
-安装 Pillow、NumPy 和 opencv-python 后，从仓库根目录运行 `python scripts/render_manga.py` 即可重新生成 `assets/paper-plane-strands.webp`。它以 960 × 480、每秒 20 帧循环 8 秒。运行 `python scripts/check_manga.py` 可逐帧核对颈线、手和脸部的固定轮廓、眨眼、发束位移和首尾衔接。减少动态效果时，主页使用原尺寸静态插画 `assets/paper-plane.webp`。
+安装 Pillow、NumPy 和 opencv-python 后，从仓库根目录运行 `python scripts/render_manga.py` 即可重新生成 `assets/paper-plane-strands.webp`。它以 960 × 480、每秒 20 帧循环 8 秒。运行 `python scripts/check_manga.py` 可逐帧核对颈线、手和脸部的固定轮廓、眨眼、发束位移和首尾衔接。这套脚本与原画保留作早期版本的制作参考。
 
 <details>
 <summary>闭眼关键帧生成提示词</summary>
