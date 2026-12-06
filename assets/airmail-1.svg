@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="844" height="92" viewBox="0 0 844 92">
+  <defs>
+    <pattern id="stripe" width="27" height="5" patternUnits="userSpaceOnUse">
+      <path d="M1 5l5-5h6L7 5Z" fill="#9e4e48" />
+      <path d="M15 5l5-5h5l-5 5Z" fill="#497366" />
+    </pattern>
+    <style>
+    @keyframes mail-stripe {
+      from { transform: translateX(0); }
+      to   { transform: translateX(27px); }
+    }
+    @keyframes stamp-rock {
+      0%, 68%, 100% { transform: rotate(0); }
+      76% { transform: rotate(-5deg); }
+      85% { transform: rotate(3deg); }
+      92% { transform: rotate(-1deg); }
+    }
+    @keyframes seal-rock {
+      0%, 68%, 100% { transform: rotate(0); }
+      78% { transform: rotate(3deg); }
+      88% { transform: rotate(-2deg); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .stripe { animation: mail-stripe 2.7s linear infinite; }
+      .stamp  { transform-origin: 22px 10px; animation: stamp-rock 4.8s ease-in-out infinite; }
+      .seal   { transform-origin: 0 0; animation: seal-rock 4.8s ease-in-out infinite; }
+    }
+  </style>
+  </defs>
+  <rect width="844" height="92" rx="2" fill="#faf5e9" />
+  <rect x="-27" y="0" width="871" height="5" fill="url(#stripe)" class="stripe" />
+  <text x="27" y="29" font-size="15" font-family="Georgia,serif" fill="#7b4c43" font-style="italic">On my mind</text>
+  <text x="27" y="64" font-size="28" font-family="'Songti SC',SimSun,serif" fill="#323d4b">最近在想</text>
+  <g transform="translate(775 14) rotate(5 22 30)">
+    <g class="stamp">
+      <rect width="46" height="58" fill="#f5ecdc" stroke="#435569" stroke-width="2.5" stroke-dasharray="3 2" />
+      <rect x="4.5" y="5" width="37" height="48" fill="#dce2d8" stroke="#435569" />
+      <g fill="none" stroke="#435569" stroke-width="1.5">
+        <path d="M10 43l3-18 10 5 12-8 2 18-12 7-15-4zm13-13 2 17M14 20l7 4m5 0 7-5" />
+      </g>
+    </g>
+  </g>
+  <g transform="translate(744 54) rotate(-11)" fill="none" stroke="#546776" opacity=".65">
+    <g class="seal">
+      <circle r="17" />
+      <circle r="13" />
+      <path d="M-40 -4q8-4 16 0t16 0t16 0 M-40 1q8-4 16 0t16 0t16 0 M-40 6q8-4 16 0t16 0t16 0" />
+    </g>
+  </g>
+</svg>

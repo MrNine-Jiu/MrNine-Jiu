@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="341" height="26" viewBox="0 0 341 26" role="img" aria-labelledby="title">
+  <title id="title">专注探寻世间趣味，生存只是底色，并非目的。</title>
+  <style>
+    text { fill: #28534e }
+    @media (prefers-color-scheme: dark) { text { fill: #c3e2d6 } }
+  </style>
+  <text x="0" y="20" font-family="'Microsoft YaHei',sans-serif" font-size="16" font-weight="700">专注探寻世间趣味，生存只是底色，并非目的。</text>
+</svg>

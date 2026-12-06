@@ -52,22 +52,31 @@ def render(chinese_font, latin_font):
 
 
 def render_motto(chinese_font):
-    # The opening clause is native Markdown. Only its ending takes ink, once.
-    phrase = "生存只是底色，并非目的。"
-    font = ImageFont.truetype(chinese_font, 16*DENSITY)
+    phrase = "专注探寻世间趣味，生存只是底色，并非目的。"
+    font = ImageFont.truetype(chinese_font, 16 * DENSITY)
+    width = round(font.getlength(phrase)) + 5 * DENSITY
+    length = len(phrase)
+    # Pause on the complete line, then erase back to the same left margin.
+    cues = [(0, True, 240)]
+    cues.extend((n, True, 145) for n in range(1, length + 1))
+    cues.extend([(length, False, 520), (length, True, 520), (length, False, 520)])
+    cues.extend((n, True, 52) for n in range(length - 1, -1, -1))
+    cues.append((0, False, 260))
+
     for theme, color in COLORS.items():
         frames = []
-        for end in range(len(phrase) + 1):
-            frame = Image.new("RGBA", (196*DENSITY, 22*DENSITY))
+        for count, caret, _ in cues:
+            frame = Image.new("RGBA", (width, 26 * DENSITY))
             pen = ImageDraw.Draw(frame)
-            pen.text((0, 19*DENSITY), phrase[:end], anchor="ls", font=font, fill=color)
-            if end < len(phrase):
-                x = round(font.getlength(phrase[:end])) + DENSITY
-                pen.rectangle((x, 6*DENSITY, x+DENSITY-1, 20*DENSITY), fill=color)
+            prefix = phrase[:count]
+            pen.text((0, 20 * DENSITY), prefix, anchor="ls", font=font, fill=color)
+            if caret:
+                x = round(font.getlength(prefix)) + DENSITY
+                pen.rectangle((x, 5 * DENSITY, x + DENSITY - 1, 21 * DENSITY), fill=color)
             frames.append(frame)
-        frames[0].save(ASSETS / f"motto-ink-{theme}.webp", save_all=True,
-                       append_images=frames[1:], duration=[300] + [135]*(len(phrase)-1) + [900],
-                       lossless=True, method=4, loop=1, background=(0, 0, 0, 0))
+        frames[0].save(ASSETS / f"motto-loop-{theme}.webp", save_all=True,
+                       append_images=frames[1:], duration=[ms for _, _, ms in cues],
+                       lossless=True, method=4, loop=0, background=(0, 0, 0, 0))
 
 
 if __name__ == "__main__":
