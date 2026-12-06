@@ -17,6 +17,7 @@
 ```sh
 python -m pip install Pillow numpy opencv-python
 python scripts/render_cafe.py
+python scripts/render_manga.py
 python scripts/render_typewriter.py
 ```
 
@@ -26,7 +27,22 @@ python scripts/render_typewriter.py
 
 ## 页角漫画
 
-`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。戴月牙发夹的短发少女目送纸飞机经过。中文独占一段。下方三段英文保留为可选择的正文。漫画共用一份原图，用 `<picture>` 按窗口宽度选择它从哪一句开始靠右浮动。宽屏从第一句开始环绕，空间越少，越多前文占满整行。最窄时先读完英文，再看右下角的漫画。未选中的位置使用零宽透明图。断点兼顾 GitHub 在 768 像素开始显示的个人资料侧栏。更改英文或图片比例后，应在各断点两侧检查中文在图上方、英文末行不低于图底、漫画贴齐右边缘。页角构图参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
+`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。戴月牙发夹的短发少女目送纸飞机经过。中文独占一段。下方三段英文保留为可选择的正文。所有环绕位置共用同一张动图。开启减少动态效果时改为同一比例的原画。用 `<picture>` 按窗口宽度选择它从哪一句开始靠右浮动。宽屏从第一句开始环绕，空间越少，越多前文占满整行。最窄时先读完英文，再看右下角的漫画。未选中的位置使用零宽透明图。断点兼顾 GitHub 在 768 像素开始显示的个人资料侧栏。更改英文或图片比例后，应在各断点两侧检查中文在图上方、英文末行不低于图底、漫画贴齐右边缘。页角构图参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
+
+### 风动与眨眼
+
+原画是平面插画。渲染脚本在原画坐标中分别处理迎风的长发束、颈后的短发和左右眼。发根固定，越靠近发梢，向左和向上的位移越大。不同位置有相位差。双眼共用眨眼时间线，眼睑从上下两侧遮住瞳孔，合上后停约 0.3 秒再睁开。纸飞机、发夹与面板边框固定。
+
+`assets/paper-plane-breeze.webp` 在浏览器中循环 8 秒，每秒 20 帧。`scripts/render_manga.py` 读取原画与已对齐的闭眼局部 `scripts/art/manga-closed-eyes.webp`，运行后会重新生成动图。下次更换漫画时，需要重新标定发束区域、眼角位置和闭眼图层。
+
+<details>
+<summary>闭眼关键帧生成提示词</summary>
+
+内置 imagegen 以原漫画眼部裁切为输入生成闭眼关键帧。以下是使用的提示词。
+
+Edit the attached manga eye closeup as a professional Japanese animator's matching closed-eye keyframe. Keep the exact same tight 2:1 crop, coordinates, gaze direction of head, face identity, eyebrows, nose, unmoving bangs and cheek screentone. Change only the two open eyes: both now gently and COMPLETELY closed in a natural quiet blink. Draw each closed eyelid as a single fine tapered bowed ink lash resting close to the LOWER edge of its original eye opening, with a few small tapered lash spikes. The eyelid skin above is clean light manga paper with a delicate crease, no visible iris or whites, no dark eyeshadow, no blush change. Same mouth out of frame, no new objects, no text. Identical line weight, black ink, orientation and perspective; match original eye corners precisely. Output just the edited closeup panel, no before-after, no layout changes.
+
+</details>
 
 <details>
 <summary>字标底图生成提示词</summary>
