@@ -10,13 +10,22 @@
   <a href="https://www.blender.org/"><img src="assets/profile-badges/blender.svg" height="20" alt="3D · Blender"></a>
   <a href="https://threejs.org/"><img src="assets/profile-badges/threejs.svg" height="20" alt="Web · Three.js"></a>
   <a href="https://github.com/topics/gamedev"><img src="assets/profile-badges/games.svg" height="20" alt="Explore · Game Dev"></a>
+  <a href="https://react.dev/"><img src="assets/profile-badges/react.svg" height="20" alt="前端界面 · React"></a>
+  <a href="https://www.typescriptlang.org/"><img src="assets/profile-badges/typescript.svg" height="20" alt="前端语言 · TypeScript"></a>
+  <a href="https://vite.dev/"><img src="assets/profile-badges/vite.svg" height="20" alt="前端构建 · Vite"></a>
+  <br>
+  <a href="https://spring.io/projects/spring-boot"><img src="assets/profile-badges/spring-boot.svg" height="20" alt="Java 后端 · Spring Boot"></a>
+  <a href="https://flask.palletsprojects.com/"><img src="assets/profile-badges/flask.svg" height="20" alt="Python 后端 · Flask"></a>
+  <a href="https://www.mysql.com/"><img src="assets/profile-badges/mysql.svg" height="20" alt="关系数据库 · MySQL"></a>
+  <a href="https://sqlite.org/"><img src="assets/profile-badges/sqlite.svg" height="20" alt="嵌入式数据库 · SQLite"></a>
+  <a href="https://redis.io/"><img src="assets/profile-badges/redis.svg" height="20" alt="缓存 · Redis"></a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/seat-rest.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/intro-type-dark.webp">
-    <img src="assets/intro-type-light.webp" width="452" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/seat-rest-green.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/seat-typing-dark.webp">
+    <img src="assets/seat-typing-light.webp" width="452" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity.">
   </picture>
 </p>
 

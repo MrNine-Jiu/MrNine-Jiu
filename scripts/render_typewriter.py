@@ -44,9 +44,9 @@ def render(chinese_font, latin_font):
         EN: ImageFont.truetype(latin_font, 21*DENSITY),
     }
     cues = list(timeline())
-    for theme, color in {"light": "#2563eb", "dark": "#95b9ff"}.items():
+    for theme, color in COLORS.items():
         frames = [prefix_frame(s, n, caret, fonts[s], color) for s, n, caret, _ in cues]
-        frames[0].save(ASSETS / f"intro-type-{theme}.webp", save_all=True,
+        frames[0].save(ASSETS / f"seat-typing-{theme}.webp", save_all=True,
                        append_images=frames[1:], duration=[c[3] for c in cues],
                        lossless=True, method=4, loop=0, background=(0, 0, 0, 0))
 
