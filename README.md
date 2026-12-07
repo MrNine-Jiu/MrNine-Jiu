@@ -16,9 +16,13 @@
   <br>
   <a href="https://spring.io/projects/spring-boot"><img src="assets/profile-badges/spring-boot.svg" height="20" alt="Java 后端 · Spring Boot"></a>
   <a href="https://flask.palletsprojects.com/"><img src="assets/profile-badges/flask.svg" height="20" alt="Python 后端 · Flask"></a>
+  <a href="https://mybatis.org/mybatis-3/"><img src="assets/profile-badges/mybatis.svg" height="20" alt="Java 持久层 · MyBatis"></a>
+  <a href="https://maven.apache.org/"><img src="assets/profile-badges/maven.svg" height="20" alt="Java 项目构建与依赖管理 · Maven"></a>
+  <br>
   <a href="https://www.mysql.com/"><img src="assets/profile-badges/mysql.svg" height="20" alt="关系数据库 · MySQL"></a>
-  <a href="https://sqlite.org/"><img src="assets/profile-badges/sqlite.svg" height="20" alt="嵌入式数据库 · SQLite"></a>
   <a href="https://redis.io/"><img src="assets/profile-badges/redis.svg" height="20" alt="缓存 · Redis"></a>
+  <a href="https://www.rabbitmq.com/"><img src="assets/profile-badges/rabbitmq.svg" height="20" alt="消息队列 · RabbitMQ"></a>
+  <a href="https://kafka.apache.org/"><img src="assets/profile-badges/kafka.svg" height="20" alt="事件流 · Apache Kafka"></a>
 </p>
 
 <p align="center">
