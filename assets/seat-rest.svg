@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="76" viewBox="0 0 452 76" role="img" aria-labelledby="title">
+  <title id="title">我把靠窗的位置，留给好奇心。 / I save the window seat for curiosity.</title>
+  <style>
+    text { fill: #2563eb; font-weight: 700 }
+    @media (prefers-color-scheme: dark) { text { fill: #95b9ff } }
+  </style>
+  <g text-anchor="middle">
+    <text x="226" y="31" font-size="26" font-family="'Microsoft YaHei',sans-serif">我把靠窗的位置，留给好奇心。</text>
+    <text x="226" y="60" font-size="20" font-family="Consolas,monospace">I save the window seat for curiosity.</text>
+  </g>
+</svg>

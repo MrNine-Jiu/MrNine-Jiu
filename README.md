@@ -7,16 +7,22 @@
 </p>
 
 <p align="center">
+  <a href="https://www.blender.org/"><img src="assets/profile-badges/blender.svg" height="20" alt="3D · Blender"></a>
+  <a href="https://threejs.org/"><img src="assets/profile-badges/threejs.svg" height="20" alt="Web · Three.js"></a>
+  <a href="https://github.com/topics/gamedev"><img src="assets/profile-badges/games.svg" height="20" alt="Explore · Game Dev"></a>
+</p>
+
+<p align="center">
   <picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 1140px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-small-dark-still.webp">
-    <source media="(max-width: 700px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 1140px) and (prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-small-light-still.webp">
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 1140px) and (prefers-color-scheme: dark)" srcset="assets/seat-ticket-small-dark.webp">
-    <source media="(max-width: 700px), (min-width: 768px) and (max-width: 1140px)" srcset="assets/seat-ticket-small-light.webp">
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-wide-dark-still.webp">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-wide-light-still.webp">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/seat-ticket-wide-dark.webp">
-    <img src="assets/seat-ticket-wide-light.webp" width="100%" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity. 暖咖最近在探索 3D 建模、小游戏和交互网页。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/seat-rest.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/intro-type-dark.webp">
+    <img src="assets/intro-type-light.webp" width="452" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity.">
   </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MrNine-Jiu?tab=repositories"><img src="assets/profile-badges/repositories.svg" height="20" alt="浏览我的 GitHub 仓库"></a>
+  <a href="https://github.com/MrNine-Jiu?tab=stars"><img src="assets/profile-badges/stars.svg" height="20" alt="浏览我的 GitHub Stars 收藏"></a>
 </p>
 
 <picture><source media="(max-width: 600px)" srcset="assets/airmail-0-mobile.svg"><img width="100%" src="assets/airmail-0.svg" alt="关于暖咖 · About me"></picture>
