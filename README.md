@@ -1,8 +1,8 @@
 <p>
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/cafe-camera-hd-still.webp">
-    <source type="image/avif" srcset="assets/cafe-camera-hd.avif">
-    <img src="assets/cafe-camera-hd.webp" width="100%" alt="WarmCafé 暖咖。镜头推向亮着灯的咖啡馆橱窗，墙上字标逐笔显现，随后镜头拉远，字标淡去。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/cafe-window-sign-still.webp">
+    <source type="image/avif" srcset="assets/cafe-window-sign.avif">
+    <img src="assets/cafe-window-sign.webp" width="100%" alt="WarmCafé 暖咖。镜头推向亮着灯的咖啡馆橱窗，墙上字标逐笔显现，上方浮现一枚金色咖啡杯，下方亮起一道菱纹细线，随后镜头拉远，字标淡去。">
   </picture>
 </p>
 
@@ -20,7 +20,7 @@
 
 我向往的自由，大约是车票上写着终点，心里却还留着中途下车的余地。想去远一点的地方，看清晨的光落在谁家的窗台上。也愿为一个有趣的问题坐到天黑，把那些一闪而过的念头，慢慢做成手里能用的东西。
 
-To me, freedom is a ticket to the end of the line and a little town worth getting off for. I’d go a long way just to see where the morning light falls on someone else’s windowsill. Give me a good question, though, and I could sit with it till dark, working a fleeting thought into something I can hold in my hands and put to use.
+*To me, freedom is a ticket to the end of the line and a little town worth getting off for. I’d go a long way just to see where the morning light falls on someone else’s windowsill. Give me a good question, though, and I could sit with it till dark, working a fleeting thought into something I can hold in my hands and put to use.*
 
 <picture><source media="(max-width: 600px)" srcset="assets/airmail-1-mobile.svg"><img width="100%" src="assets/airmail-1.svg" alt="最近在想 · On my mind"></picture>
 
@@ -32,7 +32,7 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
     <source media="(width &gt;= 1250px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="62%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
-  Lately I’ve been daydreaming about a web page deep enough to step inside. What if turning the page meant opening a door?
+  <em>Lately I’ve been daydreaming about a web page deep enough to step inside. What if turning the page meant opening a door?</em>
 </p>
 
 <p>
@@ -41,7 +41,7 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
     <source media="(1090px &lt;= width &lt; 1250px), (720px &lt;= width &lt; 768px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="60%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
-  I want to learn 3D modeling and try my hand at making little games. I keep picturing a reading room you could wander into.
+  <em>I want to learn 3D modeling and try my hand at making little games. I keep picturing a reading room you could wander into.</em>
 </p>
 
 <p>
@@ -50,13 +50,13 @@ To me, freedom is a ticket to the end of the line and a little town worth gettin
     <source media="(910px &lt;= width &lt; 1090px), (535px &lt;= width &lt; 720px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="59%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
-  You reach the last line of a story and look up.
+  <em>You reach the last line of a story and look up.</em>
   <picture>
     <source media="(prefers-reduced-motion: no-preference) and (815px &lt;= width &lt; 910px), (prefers-reduced-motion: no-preference) and (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-live2d-framed.webp" width="62%">
     <source media="(815px &lt;= width &lt; 910px), (455px &lt;= width &lt; 535px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="62%">
     <img align="right" src="assets/spacer.svg" width="0" alt="">
   </picture>
-  There’s a shelf within arm’s reach.
+  <em>There’s a shelf within arm’s reach.</em>
   <picture>
     <source media="(prefers-reduced-motion: no-preference) and (768px &lt;= width &lt; 815px), (prefers-reduced-motion: no-preference) and (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-live2d-framed.webp" width="62%">
     <source media="(768px &lt;= width &lt; 815px), (360px &lt;= width &lt; 455px)" srcset="assets/paper-plane-live2d-framed-still.webp" width="62%">

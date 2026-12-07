@@ -4,7 +4,7 @@
 
 ## 橱窗横幅
 
-首页横幅使用作者提供的 1920 × 640 高清橱窗镜头，每秒 30 帧。支持动态 AVIF 的浏览器播放原分辨率的 `assets/cafe-camera-hd.avif`，其他浏览器可播放同一高清片源导出的 1440 × 480 动态 WebP（`assets/cafe-camera-hd.webp`）。播放到最近处后倒放返回，两端各经过一次，一轮约 6.07 秒。字标取自首版插画 `assets/cafe-still.webp`，通过跟踪墙面特征点随镜头移动。推近时从左到右先描边再填色，拉远时整行逐渐淡出。开启减少动态效果时显示带完整字标的近景 `assets/cafe-camera-hd-still.webp`。
+首页横幅使用作者提供的 1920 × 640 高清橱窗镜头，每秒 30 帧。支持动态 AVIF 的浏览器播放原分辨率的 `assets/cafe-window-sign.avif`，其他浏览器可播放同一高清片源导出的 1440 × 480 动态 WebP（`assets/cafe-window-sign.webp`）。播放到最近处后倒放返回，两端各经过一次，保留全部源帧，以每秒 24 帧播放，一轮约 7.58 秒。字标取自首版插画 `assets/cafe-still.webp`，通过跟踪墙面特征点随镜头移动。推近时从左到右先描边再填色，拉远时整行逐渐淡出。字标上方的小杯与热气、下方的菱纹分隔线共用墙面跟踪，暖金色线条随字标淡入淡出。开启减少动态效果时显示带完整字标的近景 `assets/cafe-window-sign-still.webp`。
 
 生成环境需要 Pillow、NumPy 和 opencv-python，缺少 AVIF 编码器的 Pillow 版本还需安装 `pillow-avif-plugin`。取得原始高清正播 MP4 后，从仓库根目录运行 `python scripts/render_cafe_camera.py "path/to/cafe.mp4"`，可导出两种动图与高清静帧。
 
@@ -27,7 +27,7 @@ python scripts/render_typewriter.py
 
 ## 页角漫画
 
-`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。戴月牙发夹的短发少女目送纸飞机经过。中文独占一段。下方三段英文保留为可选择的正文。所有环绕位置共用作者提供的 Live2D 成片。主页播放用的 `assets/paper-plane-live2d-framed.webp` 为 960 × 480，按原速每秒 30 帧播放，126 帧共 4.2 秒，播完自动从头循环。动图每帧和静帧的四边均内嵌 3 像素细黑框。开启减少动态效果时，使用同一成片的首帧 `assets/paper-plane-live2d-framed-still.webp`。用 `<picture>` 按窗口宽度选择它从哪一句开始靠右浮动。宽屏从第一句开始环绕，空间越少，越多前文占满整行。最窄时先读完英文，再看右下角的漫画。未选中的位置使用零宽透明图。断点兼顾 GitHub 在 768 像素开始显示的个人资料侧栏。更改英文或图片比例后，应在各断点两侧检查中文在图上方、英文末行不低于图底、漫画贴齐右边缘。页角构图参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
+`assets/paper-plane.webp` 是为此主页创作的单格插画，尺寸为 1774 × 887。戴月牙发夹的短发少女目送纸飞机经过。中文独占一段。两个栏目的英文正文均为可选择的斜体文字。所有环绕位置共用作者提供的 Live2D 成片。主页播放用的 `assets/paper-plane-live2d-framed.webp` 为 960 × 480，按原速每秒 30 帧播放，126 帧共 4.2 秒，播完自动从头循环。动图每帧和静帧的四边均内嵌 3 像素细黑框。开启减少动态效果时，使用同一成片的首帧 `assets/paper-plane-live2d-framed-still.webp`。用 `<picture>` 按窗口宽度选择它从哪一句开始靠右浮动。宽屏从第一句开始环绕，空间越少，越多前文占满整行。最窄时先读完英文，再看右下角的漫画。未选中的位置使用零宽透明图。断点兼顾 GitHub 在 768 像素开始显示的个人资料侧栏。更改英文或图片比例后，应在各断点两侧检查中文在图上方、英文末行不低于图底、漫画贴齐右边缘。页角构图参考 [lowlighter 的个人主页](https://github.com/lowlighter)。
 
 ### 早期手绘风动与眨眼
 
