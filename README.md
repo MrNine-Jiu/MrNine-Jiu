@@ -15,9 +15,9 @@
   <a href="https://vite.dev/"><img src="assets/profile-badges/vite.svg" height="20" alt="前端构建 · Vite"></a>
   <br>
   <a href="https://spring.io/projects/spring-boot"><img src="assets/profile-badges/spring-boot.svg" height="20" alt="Java 后端 · Spring Boot"></a>
-  <a href="https://flask.palletsprojects.com/"><img src="assets/profile-badges/flask.svg" height="20" alt="Python 后端 · Flask"></a>
-  <a href="https://mybatis.org/mybatis-3/"><img src="assets/profile-badges/mybatis.svg" height="20" alt="Java 持久层 · MyBatis"></a>
-  <a href="https://maven.apache.org/"><img src="assets/profile-badges/maven.svg" height="20" alt="Java 项目构建与依赖管理 · Maven"></a>
+  <a href="https://flask.palletsprojects.com/"><picture><source media="(max-width: 359px)" srcset="assets/profile-badges/flask.svg"><img src="assets/profile-badges/flask-row.svg" height="20" alt="Python 后端 · Flask"></picture></a>
+  <a href="https://mybatis.org/mybatis-3/"><picture><source media="(max-width: 359px)" srcset="assets/profile-badges/mybatis.svg"><img src="assets/profile-badges/mybatis-row.svg" height="20" alt="Java 持久层 · MyBatis"></picture></a>
+  <a href="https://maven.apache.org/"><picture><source media="(max-width: 359px)" srcset="assets/profile-badges/maven.svg"><img src="assets/profile-badges/maven-row.svg" height="20" alt="Java 项目构建与依赖管理 · Maven"></picture></a>
   <br>
   <a href="https://www.mysql.com/"><img src="assets/profile-badges/mysql.svg" height="20" alt="关系数据库 · MySQL"></a>
   <a href="https://redis.io/"><img src="assets/profile-badges/redis.svg" height="20" alt="缓存 · Redis"></a>
