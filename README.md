@@ -8,9 +8,14 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/seat-rest.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/seat-typing-dark.webp">
-    <img src="assets/seat-typing-light.webp" width="452" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity.">
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 1140px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-small-dark-still.webp">
+    <source media="(max-width: 700px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 1140px) and (prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-small-light-still.webp">
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 1140px) and (prefers-color-scheme: dark)" srcset="assets/seat-ticket-small-dark.webp">
+    <source media="(max-width: 700px), (min-width: 768px) and (max-width: 1140px)" srcset="assets/seat-ticket-small-light.webp">
+    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-wide-dark-still.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/seat-ticket-wide-light-still.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/seat-ticket-wide-dark.webp">
+    <img src="assets/seat-ticket-wide-light.webp" width="100%" alt="我把靠窗的位置，留给好奇心。I save the window seat for curiosity. 暖咖最近在探索 3D 建模、小游戏和交互网页。">
   </picture>
 </p>
 

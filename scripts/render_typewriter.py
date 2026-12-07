@@ -4,11 +4,11 @@ import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+from seat_ticket import DENSITY, PAPER, ticket_background
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 ZH = "我把靠窗的位置，留给好奇心。"
 EN = "I save the window seat for curiosity."
-WIDTH, HEIGHT, DENSITY = 452, 58, 2
 COLORS = {"light": "#28534e", "dark": "#c3e2d6"}
 
 
@@ -25,30 +25,38 @@ def timeline():
         yield sentence, 0, False, 230
 
 
-def prefix_frame(sentence, length, caret, font, color):
-    canvas = Image.new("RGBA", (WIDTH*DENSITY, HEIGHT*DENSITY))
+def draw_prefix(canvas, sentence, length, caret, font, color, center, baseline):
     pen = ImageDraw.Draw(canvas)
-    x = (canvas.width - font.getlength(sentence)) / 2
-    baseline = 37*DENSITY
+    x = center*DENSITY - font.getlength(sentence)/2
+    baseline *= DENSITY
     prefix = sentence[:length]
     pen.text((x, baseline), prefix, anchor="ls", font=font, fill=color)
     if caret:
         cx = round(x + font.getlength(prefix)) + DENSITY
-        pen.rectangle((cx, baseline-21*DENSITY, cx+2*DENSITY-1, baseline+2*DENSITY), fill=color)
-    return canvas
+        pen.rectangle((cx, baseline-font.size*.82, cx+2*DENSITY-1, baseline+2*DENSITY), fill=color)
 
 
 def render(chinese_font, latin_font):
-    fonts = {
-        ZH: ImageFont.truetype(chinese_font, 26*DENSITY),
-        EN: ImageFont.truetype(latin_font, 21*DENSITY),
-    }
     cues = list(timeline())
-    for theme, color in COLORS.items():
-        frames = [prefix_frame(s, n, caret, fonts[s], color) for s, n, caret, _ in cues]
-        frames[0].save(ASSETS / f"seat-typing-{theme}.webp", save_all=True,
-                       append_images=frames[1:], duration=[c[3] for c in cues],
-                       lossless=True, method=4, loop=0, background=(0, 0, 0, 0))
+    for compact in (False, True):
+        name = "small" if compact else "wide"
+        center = 180 if compact else 400
+        fonts = {ZH: ImageFont.truetype(chinese_font, (22 if compact else 26)*DENSITY),
+                 EN: ImageFont.truetype(latin_font, (16 if compact else 20)*DENSITY)}
+        for theme, (_, _, ink, _) in PAPER.items():
+            base = ticket_background(compact, theme, chinese_font, latin_font)
+            stem = f"seat-ticket-{name}-{theme}"
+            still = base.copy()
+            for sentence, baseline in ((ZH, 29 if compact else 41), (EN, 52 if compact else 66)):
+                draw_prefix(still, sentence, len(sentence), False, fonts[sentence], ink, center, baseline)
+            still.save(ASSETS / f"{stem}-still.webp", lossless=True)
+            frames = []
+            for sentence, n, caret, _ in cues:
+                frame = base.copy()
+                draw_prefix(frame, sentence, n, caret, fonts[sentence], ink, center, 44 if compact else 61)
+                frames.append(frame)
+            frames[0].save(ASSETS / f"{stem}.webp", save_all=True, append_images=frames[1:],
+                           duration=[c[3] for c in cues], lossless=True, method=4, loop=0)
 
 
 def render_motto(chinese_font):
